@@ -7,7 +7,7 @@ const out = path.join(root, 'www');
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out);
 for (const item of [
-  'index.html', 'style.css', 'js', 'vendor', 'assets/audio',
+  'index.html', 'style.css', 'js', 'lang', 'vendor', 'assets/audio',
   // 地図・地形・建物のデータ (data/src は作るときだけ使う元データなので入れない)
   'data/map.png', 'data/terrain.png', 'data/water.png', 'data/world.json', 'data/bld.json',
 ]) {

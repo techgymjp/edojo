@@ -1,94 +1,142 @@
-// 日本語と英語 (端末の言語が日本語でなければ英語)
-let q = null;
-// web-only:start 確かめ用: ?lang=en / ?lang=ja で言語を切り替える (Web 版だけ)
-q = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('lang') : null;
-// web-only:end
-export const LANG = q === 'en' || q === 'ja' ? q : (typeof navigator !== 'undefined' && !/^ja\b/i.test(navigator.language || '') ? 'en' : 'ja');
-export const EN = LANG === 'en';
-// 日本語と英語のどちらかを返す
-export const T = (ja, en) => (EN ? en : ja);
+// 15 言語の切り替え。画面の文言はすべて lang/<言語>.js にあり、ここでは選んで差し込むだけ
+import ja from '../lang/ja.js';
+import en from '../lang/en.js';
+import es from '../lang/es.js';
+import ptBR from '../lang/pt-BR.js';
+import de from '../lang/de.js';
+import fr from '../lang/fr.js';
+import it from '../lang/it.js';
+import ko from '../lang/ko.js';
+import zhTW from '../lang/zh-TW.js';
+import id from '../lang/id.js';
+import ru from '../lang/ru.js';
+import vi from '../lang/vi.js';
+import tr from '../lang/tr.js';
+import th from '../lang/th.js';
+import ar from '../lang/ar.js';
 
-// 地名: ローマ字 + 川 (River)・濠 (Moat)・門 (Gate) など
-const ROOT = {
-  '神田': 'Kanda', '秋葉原': 'Akihabara', 'お茶の水': 'Ochanomizu', '水道橋': 'Suidobashi', '飯田橋': 'Iidabashi', '飯田': 'Iida', '牛込': 'Ushigome',
-  '新見附': 'Shin-mitsuke', '市ヶ谷': 'Ichigaya', '市ケ谷': 'Ichigaya', '四谷': 'Yotsuya', '四ツ谷': 'Yotsuya', '喰違': 'Kuichigai', '赤坂': 'Akasaka', '溜池': 'Tameike',
-  '虎ノ門': 'Toranomon', '虎ノ': 'Torano', '新橋': 'Shimbashi', '山下': 'Yamashita', '日比谷': 'Hibiya', '平川': 'Hirakawa', '天神': 'Tenjin', '白鳥': 'Hakucho',
-  '蓮池': 'Hasuike', '乾': 'Inui', '蛤': 'Hamaguri', '桔梗': 'Kikyo', '大手': 'Ote', '弁慶': 'Benkei', '外': 'Outer', '道三': 'Dosan', '道灌': 'Dokan',
-  '日本橋': 'Nihonbashi', '両国': 'Ryogoku', '両国橋': 'Ryogoku Bridge', '永代': 'Eitai', '永代橋': 'Eitai Bridge', '和田倉': 'Wadakura', '竹橋': 'Takebashi',
-  '清水': 'Shimizu', '田安': 'Tayasu', '半蔵': 'Hanzo', '外桜田': 'Soto-Sakurada', '内桜田': 'Uchi-Sakurada', '桜田': 'Sakurada', '馬場先': 'Babasaki',
-  '小石川': 'Koishikawa', '幸橋': 'Saiwaibashi', '芝口': 'Shibaguchi', '数寄屋橋': 'Sukiyabashi', '鍛冶橋': 'Kajibashi', '呉服橋': 'Gofukubashi',
-  '常盤橋': 'Tokiwabashi', '神田橋': 'Kandabashi', '一ツ橋': 'Hitotsubashi', '雉子橋': 'Kijibashi', '筋違橋': 'Sujikaibashi', '浅草橋': 'Asakusabashi',
-  '北桔橋': 'Kitahanebashi', '坂下': 'Sakashita', '西の丸大手': 'Nishinomaru-Ote', '千鳥ヶ淵': 'Chidorigafuchi', '牛ヶ淵': 'Ushigafuchi', '真田': 'Sanada',
-  '隅田': 'Sumida', '亀島': 'Kameshima', '二重橋': 'Nijubashi', '凱旋': 'Gaisen', '和泉橋': 'Izumibashi', '昌平橋': 'Shoheibashi', '聖橋': 'Hijiribashi',
-  '京橋': 'Kyobashi', '汐留': 'Shiodome', '築地': 'Tsukiji', '楓': 'Kaede', '浜町': 'Hamacho', '龍閑': 'Ryukan', '三十間堀': 'Sanjikkenbori', '八丁堀': 'Hatchobori',
-  '内': 'Inner', '江戸城': 'Edo Castle', '江戸城 天守': 'Edo Castle Keep', '日本武道館': 'Nippon Budokan', '迎賓館': 'State Guest House', '日枝神社': 'Hie Shrine',
-  '国会議事堂': 'National Diet', 'ホテルニューオータニ': 'Hotel New Otani',
-};
-const SUF = [['見附', ' Mitsuke'], ['濠', ' Moat'], ['堀', ' Moat'], ['川', ' River'], ['門', ' Gate'], ['池', ' Pond'], ['橋', ' Bridge']];
-export function place(s) {
-  if (!EN || !s) return s;
-  if (ROOT[s]) return ROOT[s];
-  for (const [j, e] of SUF) if (s.endsWith(j) && s.length > j.length) { const r = s.slice(0, -j.length); if (ROOT[r]) return ROOT[r] + e; }
+export const LANGS = { ja, en, es, 'pt-BR': ptBR, de, fr, it, ko, 'zh-TW': zhTW, id, ru, vi, tr, th, ar };
+const KEY = 'edojo-lang';
+
+// 端末の言語 (ja-JP, pt-PT, zh-Hant-HK, in など) を、用意した 15 言語のどれかに寄せる
+function match(tag) {
+  if (!tag) return null;
+  const t = String(tag).toLowerCase();
+  if (LANGS[tag]) return tag;
+  const base = t.split(/[-_]/)[0];
+  if (base === 'pt') return 'pt-BR';
+  if (base === 'zh') return 'zh-TW';
+  if (base === 'in') return 'id';
+  for (const k of Object.keys(LANGS)) if (k.toLowerCase() === t || k.toLowerCase() === base) return k;
+  return null;
+}
+
+function detect() {
+  let q = null;
+  // web-only:start 確かめ用: URL の lang パラメータで言語を選ぶ (Web 版だけ。アプリには入れない)
+  q = typeof location !== 'undefined' ? match(new URLSearchParams(location.search).get('lang')) : null;
+  // web-only:end
+  if (q) return q;
+  try { const s = match(localStorage.getItem(KEY)); if (s) return s; } catch (e) {}
+  const nav = typeof navigator !== 'undefined' ? (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language]) : [];
+  for (const l of nav) { const m = match(l); if (m) return m; }
+  return 'en';
+}
+
+export const LANG = detect();
+const S = LANGS[LANG];
+export const EN = LANG !== 'ja'; // 日本語以外 (地名のローマ字化などで使う)
+export const RTL = LANG === 'ar';
+
+// 文言を返す。{p} {n} などを vars で差し込む
+export function T(key, vars) {
+  let s = S[key] ?? en[key] ?? key;
+  if (vars) s = s.replace(/\{(\w+)\}/g, (m, k) => (vars[k] ?? m));
   return s;
 }
 
-// 画面の文 (HTML) を英語にする
-export function applyEnglishPage() {
-  if (!EN) return;
-  document.documentElement.lang = 'en';
-  document.title = 'Edo Castle: Moat Ninja Patrol';
-  const set = (sel, html) => { const e = document.querySelector(sel); if (e) e.innerHTML = html; };
-  set('#loadtext', 'Loading…');
-  set('#title .pre', 'Defend the night of Edo');
-  set('#title .title-sub', 'EDO CASTLE · MOAT NINJA PATROL');
-  { const e = document.querySelector('#title .title-sub'); if (e) e.style.letterSpacing = '0.2em'; const pr = document.querySelector('#title .pre'); if (pr) pr.style.letterSpacing = '0.12em'; }
-  set('label[for=nameInput]', 'Your name');
-  set('#btnStart', 'START');
-  set('#btnHowto', 'How to play');
-  set('#btnMute', 'Sound: ON');
-  set('#title .legal', 'Moats &amp; rivers: GSI vector tiles (water), with Edo-period moats restored<br>Buildings: Project PLATEAU, MLIT (Tokyo 23 wards 2020, plateau-tokyo23ku-building-mvt-2020 by indigo-lab)<br>Sound: from TECH GYM games · 3D: three.js');
-  set('.app-meta a', 'Privacy policy');
-  set('#btnAdPrivacy', 'Ad settings');
-  // web-only:start
-  document.querySelectorAll('.gp-link').forEach((a) => { a.textContent = '▶ Get the Android app on Google Play'; });
+// 地名 (お濠・川・門・橋・櫓)。日本語はそのまま、ほかは lang/<言語>.js の places
+export function place(s) {
+  if (!s || LANG === 'ja') return s;
+  return S.places[s] ?? en.places[s] ?? s;
+}
+
+// 言語を変えてページを読み直す
+export function setLang(code) {
+  try { localStorage.setItem(KEY, code); } catch (e) {}
+  // web-only:start URL で言語を指定していたら外す
+  { const u = new URL(location.href); if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); location.replace(u.href); return; } }
   // web-only:end
-  set('#howto h2', 'How to play');
-  set('#howto .story', 'Dawn in Edo. Ninja hiding on the rooftops outside the outer moat glide down into the water with the <b>flying squirrel technique</b>, then swim across hidden underwater, breathing through <b>bamboo tubes</b>. Once across, they walk to the inner moat, dive in, climb the castle\'s stone walls and head for the keep (Honmaru).<br>Starting near Asakusabashi, steer your boat around the outer moat and into the inner moats. Catch all <b>88 ninja</b> with <b>coins</b> and your <b>lasso</b>. They set out one after another over 10 minutes, and ninja lying in wait jump in when your boat comes near.<br>If even one ninja gets into the keep, you lose.');
-  set('#howto ul', `
-    <li><b>Ninja</b>: appear on rooftops → glide into the outer moat → swim underwater with a bamboo tube (▼ marks them) → climb out and walk to the inner moat → dive in and swim to the stone walls → climb up to the keep. Climbing takes time, so that is a good moment to catch them.</li>
-    <li><b>Coin</b>: only for ninja swimming underwater (bamboo tubes). Fires 5 glowing coins at the nearest tube within 40 m. A hit lifts the ninja into the air and drops him in the moat.</li>
-    <li><b>Lasso</b>: thrown at the nearest ninja 30–150 m away. Ropes him up into the sky and drops him into the moat. Takes a moment to reload.</li>
-    <li><b>Speed</b>: the longer you hold Forward, the faster you go. Back brakes.</li>
-    <li><b>Jump</b>: hold to jump higher. Clears earthen bridges and low banks.</li>
-    <li><b>Warps</b>: moats that are not connected are linked by swirling blue warps.</li>
-    <li>Targets are picked automatically: the nearest ninja in front of you (70° left or right of the bow).</li>`);
-  set('#howto table', `
-    <tr><th></th><th>PC</th><th>Phone</th></tr>
-    <tr><td>Move / steer</td><td>Hold W to speed up · S brake · A/D steer</td><td>Hold “Fwd” to speed up · “Back” brakes · “L” “R” steer</td></tr>
-    <tr><td>Jump</td><td>Space (hold to go higher)</td><td>Hold “Jump”</td></tr>
-    <tr><td>Coin</td><td>J · left click</td><td>“Coin”</td></tr>
-    <tr><td>Lasso</td><td>K · right click</td><td>“Lasso”</td></tr>
-    <tr><td>Camera</td><td>Q/E · wheel</td><td>Swipe the screen</td></tr>
-    <tr><td>Pause</td><td>P · Esc</td><td>“II”</td></tr>`);
-  set('#howtoClose', 'Close');
-  set('#pause h2', 'Paused');
-  set('#btnResume', 'Resume');
-  set('#btnQuit', 'Title');
-  set('#result .r-pre', 'EDO CASTLE · CASE FILE');
-  set('#result .r-stats', '<tr><th>Caught</th><td id="rCap"></td></tr><tr><th>Time</th><td id="rTime"></td></tr>');
-  set('#btnAgain', 'Play again');
-  set('#btnShare', 'Share');
-  set('#btnToTitle', 'Title');
-  set('.pname small', 'constable');
-  set('.hud-left .cap', 'Caught <b id="hCap">0</b> / <span id="hTotal">88</span>');
-  set('#btnCam', 'Cam');
-  set('#btnPause', 'II');
-  set('#btnLasso', 'Lasso');
-  set('#btnCoin', 'Coin');
-  set('#btnJump', 'Jump');
-  set('#padUp', 'Fwd'); set('#padDown', 'Back'); set('#padLeft', 'L'); set('#padRight', 'R');
-  set('#help', 'Hold W to speed up · S brake · A/D steer · Space jump (hold) · J/left click coin · K/right click lasso · Q/E camera');
-  set('#revive .rv-text', 'Watch an ad to defeat the intruder and keep playing <small id="reviveLeft"></small>');
-  set('#btnRevive', '▶ Watch ad');
-  set('#btnReviveNo', 'Results (<span id="reviveSec">6</span>)');
+  location.reload();
+}
+
+// 画面の文 (HTML) を選んだ言語にする
+export function applyPage() {
+  const root = document.documentElement;
+  root.lang = LANG;
+  root.dir = RTL ? 'rtl' : 'ltr';
+  document.body.classList.add('lang-' + LANG, LANG === 'ja' ? 'lang-cjk-ja' : 'lang-intl');
+  document.title = S.htmlTitle;
+  const set = (sel, html) => { document.querySelectorAll(sel).forEach((e) => { e.innerHTML = html; }); };
+  const txt = (sel, t) => { document.querySelectorAll(sel).forEach((e) => { e.textContent = t; }); };
+  txt('#loadtext', S.loading);
+  txt('#title .pre', S.pre);
+  txt('#title .title-sub', S.sub);
+  txt('label[for=nameInput]', S.nameLabel);
+  txt('#btnStart', S.start);
+  txt('#btnHowto', S.howtoBtn);
+  txt('#btnMute', S.soundOn);
+  txt('#langLabel', S.langLabel);
+  set('#title .legal', S.legal);
+  txt('.app-meta a', S.privacy);
+  txt('#btnAdPrivacy', S.adSettings);
+  // web-only:start
+  txt('.gp-link', S.gpLink);
+  // web-only:end
+  txt('#howto h2', S.howtoTitle);
+  set('#howto .story', S.story);
+  set('#howto ul', S.list);
+  set('#howto table', S.table);
+  txt('#howtoClose', S.close);
+  txt('#pause h2', S.pauseTitle);
+  txt('#btnResume', S.resume);
+  txt('#btnQuit', S.toTitle);
+  txt('#result .r-pre', S.resultPre);
+  set('#result .r-stats', `<tr><th>${S.statCaught}</th><td id="rCap"></td></tr><tr><th>${S.statTime}</th><td id="rTime"></td></tr>`);
+  txt('#btnAgain', S.again);
+  txt('#btnShare', S.share);
+  txt('#btnToTitle', S.toTitle);
+  txt('.pname small', S.constable);
+  set('.hud-left .cap', `${S.caughtHud} <b id="hCap">0</b> / <span id="hTotal">88</span>`);
+  txt('#btnCam', S.btnCam);
+  { const c = document.querySelector('#btnCam'); if (c) c.title = S.btnCam; }
+  txt('#btnPause', S.btnPause);
+  txt('#btnLasso', S.lasso);
+  txt('#btnCoin', S.coin);
+  txt('#btnJump', S.jump);
+  txt('#padUp', S.padUp); txt('#padDown', S.padDown); txt('#padLeft', S.padLeft); txt('#padRight', S.padRight);
+  txt('#help', S.help);
+  set('#revive .rv-text', `${S.reviveText} <small id="reviveLeft"></small>`);
+  txt('#btnRevive', S.reviveBtn);
+  set('#btnReviveNo', `${S.reviveNo} (<span id="reviveSec">6</span>)`);
+  // タイトル画面の言語の選択
+  const sel = document.getElementById('langSel');
+  if (sel) {
+    sel.innerHTML = Object.entries(LANGS).map(([k, v]) => `<option value="${k}"${k === LANG ? ' selected' : ''}>${v.langName}</option>`).join('');
+    sel.addEventListener('change', () => setLang(sel.value));
+  }
+}
+
+// 丸いボタン (なわ・ぜに・十字ボタンなど) に入りきらない長い言葉は、実際の幅を測って字を小さくする。
+// 画面に出ているときに呼ぶ (ゲーム開始時と画面の大きさが変わったとき)
+const mc = typeof document !== 'undefined' ? document.createElement('canvas').getContext('2d') : null;
+export function fitButtons() {
+  for (const e of document.querySelectorAll('.tbtn:not(.dash), .dbtn, .mini-btn')) {
+    e.style.setProperty('--k', '1');
+    const cs = getComputedStyle(e), room = e.clientWidth * 0.84;
+    if (!room || !mc) continue;
+    mc.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const tw = mc.measureText(e.textContent.trim()).width;
+    if (tw > room) e.style.setProperty('--k', (room / tw).toFixed(3));
+  }
 }

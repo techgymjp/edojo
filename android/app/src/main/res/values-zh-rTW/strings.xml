@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- この言語の端末でホーム画面に出すアプリ名 -->
+    <string name="app_name">風雲江戶城</string>
+    <string name="title_activity_main">風雲江戶城</string>
+</resources>
