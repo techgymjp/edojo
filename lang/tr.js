@@ -80,7 +80,7 @@ export default {
  "share1": "Ninja Avı: Edo Kalesi oyununda {n} / {t} ninja yakaladım! {name} — “{title}”",
  "shareAll": " Hepsi yakalandı!",
  "shareRetries": " (devam: {n})",
- "hashtag": " #NinjaAvi",
+ "hashtag": " #NinjaAvi #techgym",
  "reviveLeft": "{n} hak kaldı",
  "defeatedMany": "{n} davetsiz misafir yenildi!",
  "defeatedOne": "Davetsiz misafir yenildi!",

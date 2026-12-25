@@ -80,7 +80,7 @@ export default {
  "share1": "我在風雲江戶城逮捕了 {n} / {t} 名忍者！{name}「{title}」",
  "shareAll": " 全員逮捕！",
  "shareRetries": " 重來 {n} 次",
- "hashtag": " #風雲江戶城",
+ "hashtag": " #風雲江戶城 #techgym",
  "reviveLeft": "還剩 {n} 次",
  "defeatedMany": "擊退 {n} 名入侵者！",
  "defeatedOne": "擊退入侵者！",

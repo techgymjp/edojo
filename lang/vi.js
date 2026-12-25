@@ -80,7 +80,7 @@ export default {
  "share1": "Mình đã bắt {n} / {t} ninja trong Săn Ninja: Thành Edo! {name} — “{title}”",
  "shareAll": " Bắt được tất cả!",
  "shareRetries": " (chơi tiếp: {n} lần)",
- "hashtag": " #SanNinja",
+ "hashtag": " #SanNinja #techgym",
  "reviveLeft": "còn {n} lần",
  "defeatedMany": "Đã hạ {n} kẻ đột nhập!",
  "defeatedOne": "Đã hạ kẻ đột nhập!",

@@ -80,7 +80,7 @@ export default {
  "share1": "قبضت على {n} / {t} من النينجا في صيد النينجا: قلعة إيدو! {name} — «{title}»",
  "shareAll": " قبضت على الجميع!",
  "shareRetries": " (مرات المتابعة: {n})",
- "hashtag": " #صيد_النينجا",
+ "hashtag": " #صيد_النينجا #techgym",
  "reviveLeft": "بقي {n}",
  "defeatedMany": "هزمت {n} من الدخلاء!",
  "defeatedOne": "هُزم الدخيل!",

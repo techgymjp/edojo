@@ -80,7 +80,7 @@ export default {
  "share1": "풍운 에도성에서 닌자 {n} / {t}명을 붙잡았다! {name} 「{title}」",
  "shareAll": " 전원 체포!",
  "shareRetries": " 다시 하기 {n}회",
- "hashtag": " #풍운에도성",
+ "hashtag": " #풍운에도성 #techgym",
  "reviveLeft": "{n}회 남음",
  "defeatedMany": "침입자 {n}명 격퇴!",
  "defeatedOne": "침입자 격퇴!",

@@ -1821,7 +1821,7 @@ function showResult() {
 const Ads = window.Ads || { available: false, canReward: false, showInterstitial: async () => {}, showRewarded: async () => 'unavailable', setBanner() {}, showPrivacyOptions: async () => {}, initDone: Promise.resolve(), privacyOptionsRequired: false };
 const Cap = window.Capacitor, NATIVE = !!(Cap && Cap.isNativePlatform && Cap.isNativePlatform());
 window.Sound = { suspend: () => A.suspendAll(), resume: () => { if (!document.hidden) A.resumeAll(); } };
-const SHARE_URL = 'https://techgym.jp/column/claude-code-game-edojo/';
+const SHARE_URL = 'https://techgymjp.github.io/edojo/'; // シェアするのは Web 版 (GitHub Pages) の URL
 const MAX_RETRY = 5;
 // 全画面広告を出し、閉じられたら次へ (読み込めていなければ最大 3 秒だけ待ち、だめなら出さずに進む)
 let interBusy = false;

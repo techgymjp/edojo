@@ -80,7 +80,7 @@ export default {
  "share1": "Я поймал {n} / {t} ниндзя в «Охоте на ниндзя: замок Эдо»! {name} — «{title}»",
  "shareAll": " Все пойманы!",
  "shareRetries": " (продолжений: {n})",
- "hashtag": " #ОхотаНаНиндзя",
+ "hashtag": " #ОхотаНаНиндзя #techgym",
  "reviveLeft": "осталось {n}",
  "defeatedMany": "Побеждено нарушителей: {n}!",
  "defeatedOne": "Нарушитель побеждён!",

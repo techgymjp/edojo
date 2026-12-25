@@ -80,7 +80,7 @@ export default {
  "share1": "Capturei {n} / {t} ninjas em Caça Ninja: Castelo de Edo! {name} — “{title}”",
  "shareAll": " Todos capturados!",
  "shareRetries": " (continuações: {n})",
- "hashtag": " #CacaNinja",
+ "hashtag": " #CacaNinja #techgym",
  "reviveLeft": "restam {n}",
  "defeatedMany": "{n} intrusos derrotados!",
  "defeatedOne": "Intruso derrotado!",

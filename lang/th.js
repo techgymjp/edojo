@@ -80,7 +80,7 @@ export default {
  "share1": "ฉันจับนินจาได้ {n} / {t} คนในเกมล่านินจา: ปราสาทเอโดะ! {name} “{title}”",
  "shareAll": " จับได้ทั้งหมด!",
  "shareRetries": " (เล่นต่อ {n} ครั้ง)",
- "hashtag": " #ล่านินจา",
+ "hashtag": " #ล่านินจา #techgym",
  "reviveLeft": "เหลือ {n} ครั้ง",
  "defeatedMany": "ปราบผู้บุกรุก {n} คน!",
  "defeatedOne": "ปราบผู้บุกรุกแล้ว!",

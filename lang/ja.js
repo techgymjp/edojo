@@ -80,7 +80,7 @@ export default {
  "share1": "風雲江戸城で、忍者を {n} / {t} 人召し捕った！ {name}「{title}」",
  "shareAll": " 全員御用！",
  "shareRetries": " やり直し {n} 回",
- "hashtag": " #風雲江戸城",
+ "hashtag": " #風雲江戸城 #techgym",
  "reviveLeft": "あと {n} 回",
  "defeatedMany": "曲者 {n} 人を成敗！",
  "defeatedOne": "曲者を成敗！",

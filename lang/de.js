@@ -80,7 +80,7 @@ export default {
  "share1": "Ich habe {n} / {t} Ninjas in Ninjajagd: Burg Edo gefangen! {name} – „{title}“",
  "shareAll": " Alle gefangen!",
  "shareRetries": " (Fortsetzungen: {n})",
- "hashtag": " #Ninjajagd",
+ "hashtag": " #Ninjajagd #techgym",
  "reviveLeft": "noch {n}",
  "defeatedMany": "{n} Eindringlinge besiegt!",
  "defeatedOne": "Eindringling besiegt!",

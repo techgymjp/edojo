@@ -80,7 +80,7 @@ export default {
  "share1": "I caught {n} / {t} ninja in Edo Castle: Moat Ninja Patrol! {name} — “{title}”",
  "shareAll": " All caught!",
  "shareRetries": " (continues: {n})",
- "hashtag": " #EdoCastle",
+ "hashtag": " #EdoCastle #techgym",
  "reviveLeft": "{n} left",
  "defeatedMany": "Defeated {n} intruders!",
  "defeatedOne": "Intruder defeated!",

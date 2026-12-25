@@ -80,7 +80,7 @@ export default {
  "share1": "Aku menangkap {n} / {t} ninja di Buru Ninja: Kastel Edo! {name} — “{title}”",
  "shareAll": " Semua tertangkap!",
  "shareRetries": " (lanjutan: {n})",
- "hashtag": " #BuruNinja",
+ "hashtag": " #BuruNinja #techgym",
  "reviveLeft": "sisa {n}",
  "defeatedMany": "{n} penyusup dikalahkan!",
  "defeatedOne": "Penyusup dikalahkan!",
